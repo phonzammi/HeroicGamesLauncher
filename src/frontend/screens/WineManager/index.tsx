@@ -57,7 +57,8 @@ export default function WineManager(): JSX.Element | null {
     return [
       { type: 'Game-Porting-Toolkit', value: 'gpt' },
       { type: 'Wine-Crossover', value: 'winecrossover' },
-      { type: 'Wine-Staging-macOS', value: 'winestagingmacos' }
+      { type: 'Wine-Staging-macOS', value: 'winestagingmacos' },
+      { type: 'Wine-Patched-macOS', value: 'winepatchedmacos' }
     ]
   }, [isLinux])
 
@@ -127,6 +128,11 @@ export default function WineManager(): JSX.Element | null {
         return t(
           'wineExplanation.wine-staging-macos',
           'Wine-Staging-macOS is based on the mainline Wine project and is recommended for Intel macs and for DX11 or older games, especially when paired with the DXMT tool.'
+        )
+      case 'Wine-Patched-macOS':
+        return t(
+          'wineExplanation.wine-patched-macos',
+          'Wine-Patched-macOS is based on mainline Wine, rebased with open-source CrossOver code. It supports MoltenVK and DXVK on Intel Macs, and also DXMT (DX10/11) and D3DMetal (DX11/12) on Apple Silicon Macs.'
         )
       case 'Proton-CachyOS':
         return t(

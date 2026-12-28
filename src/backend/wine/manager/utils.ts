@@ -56,6 +56,9 @@ function getLatestLocalVersions(): Record<string, WineVersionInfo | undefined> {
       latestWineStaging: localWines.find(
         (wine) => wine.version === 'Wine-Staging-macOS-latest'
       ),
+      latestWinePatched: localWines.find(
+        (wine) => wine.version === 'Wine-Patched-macOS-latest'
+      ),
       latestGPTK: localWines.find(
         (wine) => wine.version === 'Game-Porting-Toolkit-latest'
       )
@@ -128,6 +131,14 @@ export async function updateWineListsIfOutdated(releasesData: ReleasesInfo) {
 
     if (
       localVersionNeedsUpdate(
+        latestLocalVersions.latestWinePatched,
+        releasesData['wine-patched']
+      )
+    )
+      repositoriesToFetch.push(Repositorys.WINEPATCHEDMACOS)
+
+    if (
+      localVersionNeedsUpdate(
         latestLocalVersions.latestGPTK,
         releasesData['game-porting-toolkit']
       )
@@ -162,6 +173,7 @@ async function updateWineVersionInfos(
         ? [
             Repositorys.WINECROSSOVER,
             Repositorys.WINESTAGINGMACOS,
+            Repositorys.WINEPATCHEDMACOS,
             Repositorys.GPTK
           ]
         : [Repositorys.PROTONGE, Repositorys.PROTONCACHYOS]

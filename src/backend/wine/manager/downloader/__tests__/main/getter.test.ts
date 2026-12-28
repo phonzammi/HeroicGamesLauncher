@@ -36,7 +36,10 @@ describe('Main - GetAvailableVersions', () => {
       await getAvailableVersions({
         repositorys: [key]
       }).then((releases: VersionInfo[]) => {
-        if (key === Repositorys.WINESTAGINGMACOS) {
+        if (
+          key === Repositorys.WINESTAGINGMACOS ||
+          key === Repositorys.WINEPATCHEDMACOS
+        ) {
           // This fixture has no staging archive for this provider.
           expect(releases).toEqual([])
           return

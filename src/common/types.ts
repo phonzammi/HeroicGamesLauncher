@@ -980,6 +980,7 @@ export type Type =
   | 'Wine-Kron4ek'
   | 'Wine-Crossover'
   | 'Wine-Staging-macOS'
+  | 'Wine-Patched-macOS'
   | 'Game-Porting-Toolkit'
   | 'Proton-CachyOS'
 
@@ -1012,6 +1013,7 @@ export enum Repositorys {
   WINELUTRIS,
   WINECROSSOVER,
   WINESTAGINGMACOS,
+  WINEPATCHEDMACOS,
   GPTK,
   PROTONCACHYOS
 }
@@ -1120,6 +1122,7 @@ export type ReleasesInfo = Record<
   | 'game-porting-toolkit'
   | 'proton-cachyos'
   | 'wine-staging'
+  | 'wine-patched'
   | 'wine-crossover'
   | 'dxvk'
   | 'dxvk-mac'

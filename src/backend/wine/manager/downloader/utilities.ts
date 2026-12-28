@@ -81,7 +81,7 @@ async function fetchReleases({
           release_data.disksize = 0
           release_data.release_notes_link = release.html_url
 
-          if (type === 'Wine-Staging-macOS') {
+          if (type === 'Wine-Staging-macOS' || type == 'Wine-Patched-macOS') {
             // Sometimes, the wine-devel package is first in the list, we want to download Wine-Staging always
             const stagingAsset = release.assets.find((asset) =>
               asset.name.includes('staging')

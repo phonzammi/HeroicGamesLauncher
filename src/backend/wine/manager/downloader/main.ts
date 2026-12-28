@@ -15,6 +15,7 @@ import {
   WINELUTRIS_URL,
   WINECROSSOVER_URL,
   WINESTAGINGMACOS_URL,
+  WINEPATCHEDMACOS_URL,
   GPTK_URL,
   PROTON_CACHYOS_URL
 } from './constants'
@@ -113,6 +114,20 @@ async function getAvailableVersions({
         await fetchReleases({
           url: WINESTAGINGMACOS_URL,
           type: 'Wine-Staging-macOS',
+          count: count
+        })
+          .then((fetchedReleases: VersionInfo[]) => {
+            releases.push(...fetchedReleases)
+          })
+          .catch((error: Error) => {
+            logError(error, LogPrefix.WineDownloader)
+          })
+        break
+      }
+      case Repositorys.WINEPATCHEDMACOS: {
+        await fetchReleases({
+          url: WINEPATCHEDMACOS_URL,
+          type: 'Wine-Patched-macOS',
           count: count
         })
           .then((fetchedReleases: VersionInfo[]) => {
